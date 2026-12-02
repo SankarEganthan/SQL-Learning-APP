@@ -1,0 +1,51 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, "Segoe UI", "Nirmala UI", "Noto Sans Tamil", "Latha", sans-serif;
+  --font-mono: "JetBrains Mono", "Cascadia Code", ui-monospace, Consolas, monospace;
+  --color-ink: #0b1020;
+  --color-panel: #121936;
+  --color-line: #263059;
+}
+
+html, body, #root { min-height: 100%; }
+body {
+  margin: 0;
+  color: #e6e9ff;
+  background:
+    radial-gradient(1200px 600px at 10% -10%, rgba(99,102,241,.25), transparent 60%),
+    radial-gradient(900px 500px at 100% 0%, rgba(236,72,153,.15), transparent 55%),
+    radial-gradient(900px 600px at 50% 120%, rgba(16,185,129,.12), transparent 60%),
+    #0b1020;
+  background-attachment: fixed;
+}
+.glass {
+  background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.025));
+  border: 1px solid rgba(255,255,255,.09);
+  backdrop-filter: blur(10px);
+  border-radius: 1rem;
+}
+.grad-text {
+  background: linear-gradient(90deg, #818cf8, #f472b6, #34d399);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.sql-kw { color: #c4b5fd; font-weight: 600; }
+.sql-fn { color: #67e8f9; }
+.sql-str { color: #fcd34d; }
+.sql-num { color: #fda4af; }
+.sql-cm { color: #64748b; font-style: italic; }
+@keyframes floaty { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-8px) } }
+.floaty { animation: floaty 3.5s ease-in-out infinite; }
+@keyframes pulseGlow { 0%,100% { box-shadow: 0 0 0 0 rgba(52,211,153,.5) } 50% { box-shadow: 0 0 0 8px rgba(52,211,153,0) } }
+.pulse-glow { animation: pulseGlow 1.8s infinite; }
+@media (prefers-reduced-motion: reduce) { .floaty, .pulse-glow { animation: none; } }
+::-webkit-scrollbar { height: 8px; width: 8px; }
+::-webkit-scrollbar-thumb { background: #2b3566; border-radius: 8px; }
+.btn { padding: .35rem .8rem; border-radius: .6rem; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.12); transition: all .2s; cursor: pointer; color: inherit; }
+.btn:hover:not(:disabled) { background: rgba(255,255,255,.16); transform: translateY(-1px); }
+.btn:disabled { opacity: .35; cursor: default; }
+.btn-primary { background: linear-gradient(90deg,#6366f1,#ec4899); border-color: transparent; font-weight: 600; }
+.btn-primary:hover:not(:disabled) { background: linear-gradient(90deg,#7c7ff5,#f063a8); }
+.nav { padding: .5rem .75rem; border-radius: .7rem; white-space: nowrap; color: #c7cdf5; transition: all .2s; }
+.nav:hover { background: rgba(255,255,255,.08); }
+.nav-on { background: linear-gradient(90deg, rgba(99,102,241,.35), rgba(236,72,153,.2)); color: #fff; font-weight: 600; }
