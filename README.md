@@ -30,3 +30,12 @@ If you are developing a production application, we recommend enabling type-aware
 ```
 
 See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+
+## Deploy to Firebase Hosting
+
+1. Install the [Firebase CLI](https://firebase.google.com/docs/cli): `npm install -g firebase-tools`.
+2. Sign in: `firebase login`.
+3. Link this folder to your Firebase project: `firebase use --add`.
+4. Build and deploy: `npm run build` followed by `firebase deploy --only hosting`.
+
+Hosting serves the production build from `dist` and rewrites app routes to `index.html` for client-side routing.
